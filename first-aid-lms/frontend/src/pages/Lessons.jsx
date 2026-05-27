@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import API from "../services/api";
 
 export default function Lessons() {
@@ -17,8 +18,12 @@ export default function Lessons() {
       <div className="space-y-2">
         {lessons.map(l => (
           <div key={l.id} className="p-3 bg-white shadow rounded">
-            <h2 className="font-semibold">{l.title}</h2>
-            <p className="text-sm text-gray-500">{l.content}</p>
+            <Link className="text-blue-600 hover:underline" to={`/lessons/${l.id}`}>
+              <h2 className="font-semibold">{l.title}</h2>
+            </Link>
+            <p className="text-sm text-gray-500">
+              {l.content?.slice(0, 140)}{l.content?.length > 140 ? "..." : ""}
+            </p>
           </div>
         ))}
       </div>

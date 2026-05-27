@@ -5,6 +5,19 @@ exports.getLessons = async (req, res) => {
   res.json(lessons);
 };
 
+exports.getLessonById = async (req, res) => {
+  const { id } = req.params;
+  const lesson = await prisma.lesson.findUnique({
+    where: { id },
+  });
+
+  if (!lesson) {
+    return res.status(404).json({ message: "Lesson not found" });
+  }
+
+  res.json(lesson);
+};
+
 exports.createLesson = async (req, res) => {
   const { title, content, videoUrl, imageUrl, moduleId } = req.body;
 

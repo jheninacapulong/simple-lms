@@ -4,6 +4,7 @@ const router = express.Router();
 const controller = require("../controllers/lessonController");
 
 router.get("/", controller.getLessons);
+router.get("/:id", controller.getLessonById);
 router.post("/", controller.createLesson);
 router.put("/:id", controller.updateLesson);
 router.delete("/:id", controller.deleteLesson);

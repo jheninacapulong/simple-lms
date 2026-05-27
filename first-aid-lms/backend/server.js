@@ -17,7 +17,7 @@ app.use(express.json());
 app.use("/api/courses", courseRoutes);
 app.use("/api/modules", moduleRoutes);
 app.use("/api/lessons", lessonRoutes);
-app.use("/api/learners", learnerRoutes);
+app.use("/api/learners", require("./routes/learnerRoutes"));
 app.use("/api/enrollments", enrollmentRoutes);
 
 app.get("/", (req, res) => {
